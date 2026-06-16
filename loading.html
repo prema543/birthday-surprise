@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loading Surprise</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#962344;
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.container{
+    text-align:center;
+}
+
+.cake{
+    font-size:50px;
+    margin-bottom:10px;
+}
+
+h2{
+    color:#fefdfd;
+    margin-bottom:10px;
+}
+
+p{
+    color:#f9f5f5;
+    margin-bottom:15px;
+}
+
+.bar{
+    width:250px;
+    height:10px;
+    background:#ddd;
+    border-radius:20px;
+    overflow:hidden;
+    margin:auto;
+}
+
+.progress{
+    height:100%;
+    width:0%;
+    background:#7b2cbf;
+    border-radius:20px;
+    animation:load 5s linear forwards;
+}
+
+@keyframes load{
+    from{width:0%;}
+    to{width:100%;}
+}
+
+.float{
+    position:absolute;
+    font-size:20px;
+    animation:floating 15s linear infinite;
+}
+
+@keyframes floating{
+
+    0%{
+        transform:translateY(100vh);
+        opacity:0;
+    }
+
+    20%{
+        opacity:1;
+    }
+
+    100%{
+        transform:translateY(-100px);
+        opacity:0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+    <audio id="bgMusic" autoplay loop hidden>
+    <source src="music/song.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+    <div class="cake">🎂</div>
+
+    <h2>Hey you!! 💕</h2>
+
+    <p>Loading your birthday surprise...</p>
+
+    <div class="bar">
+        <div class="progress"></div>
+    </div>
+
+</div>
+
+<script>
+
+// floating decorations
+const icons = ["❤️","Happy Birthday","💖","Happy Birthday","✨","⭐","Happy Birthday","💕"];
+
+for(let i=0;i<30;i++){
+
+    let item=document.createElement("div");
+
+    item.classList.add("float");
+
+    item.innerHTML=
+    icons[Math.floor(Math.random()*icons.length)];
+
+    item.style.left=Math.random()*100+"vw";
+
+    item.style.fontSize=
+    (Math.random()*15+15)+"px";
+
+    item.style.animationDuration=
+    (Math.random()*5+4)+"s";
+
+    document.body.appendChild(item);
+}
+
+// redirect after loading
+
+setTimeout(()=>{
+    window.location.href="envelope.html";
+},5000);
+
+</script>
+<script>
+
+const music = document.getElementById("bgMusic");
+
+document.addEventListener("click", function() {
+    music.play();
+}, { once:true });
+
+
+</script>
+
+</body>
+</html>

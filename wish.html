@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Make A Wish</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#000;
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:Arial,sans-serif;
+    position:relative;
+}
+
+/* Fairy Lights */
+
+.lights{
+    position:absolute;
+    top:30px;
+    width:100%;
+    display:flex;
+    justify-content:space-evenly;
+}
+
+.lights span{
+    width:15px;
+    height:15px;
+    background:#ffd700;
+    border-radius:50%;
+    box-shadow:0 0 20px #ffd700;
+    animation:blink 1.5s infinite alternate;
+}
+
+@keyframes blink{
+    from{opacity:.4;}
+    to{opacity:1;}
+}
+
+/* Main Content */
+
+#mainContent{
+    text-align:center;
+}
+
+.title{
+    font-family:'Great Vibes',cursive;
+    color:#ffd89b;
+    font-size:55px;
+    margin-bottom:25px;
+    text-shadow:0 0 15px #ffd89b;
+}
+
+.count{
+    font-size:100px;
+    color:white;
+    font-weight:bold;
+
+    text-shadow:
+    0 0 10px white,
+    0 0 20px pink,
+    0 0 40px hotpink;
+}
+
+.cake{
+    font-size:140px;
+    animation:updown 2s infinite;
+}
+
+@keyframes updown{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-10px);
+    }
+}
+
+/* Happy Birthday Popup */
+
+.popup{
+    display:none;
+
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+
+    font-family:'Great Vibes',cursive;
+    font-size:50px;
+
+    color:#ffd89b;
+
+    text-align:center;
+
+    text-shadow:
+    0 0 10px white,
+    0 0 20px pink,
+    0 0 40px hotpink,
+    0 0 60px red;
+
+    animation:glow 1s infinite alternate;
+}
+
+@keyframes glow{
+    from{
+        transform:translate(-50%,-50%) scale(1);
+    }
+    to{
+        transform:translate(-50%,-50%) scale(1.08);
+    }
+}
+
+/* Floating Hearts */
+
+.heart{
+    position:absolute;
+    font-size:25px;
+    animation:float 5s linear forwards;
+}
+
+@keyframes float{
+
+    from{
+        transform:translateY(100vh);
+        opacity:1;
+    }
+
+    to{
+        transform:translateY(-120px);
+        opacity:0;
+    }
+}
+
+</style>
+</head>
+<body>
+
+    <audio id="bgMusic" autoplay loop hidden>
+    <source src="music/song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Fairy Lights -->
+
+<div class="lights">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+
+<!-- Countdown Content -->
+
+<div id="mainContent">
+
+    <div class="title">
+        ✨ Make A Wish ✨
+    </div>
+
+    <div class="count" id="count">
+        3
+    </div>
+
+    <div class="cake">
+        🎂
+    </div>
+
+</div>
+
+<!-- Birthday Popup -->
+
+<div class="popup" id="popup">
+    🎉<br>
+    Happy Birthday ❤️
+</br>
+<p>May today remind you of how special you are and may the year ahead reward you with happiness, growth, and endless opportunities.</p>
+</div>
+
+<script>
+
+/* Countdown */
+
+let num = 3;
+
+const count = document.getElementById("count");
+
+count.innerHTML = num;
+
+const timer = setInterval(() => {
+
+    num--;
+
+    if(num > 0){
+
+        count.innerHTML = num;
+
+    }else{
+
+        clearInterval(timer);
+
+        count.innerHTML = "1";
+
+        setTimeout(() => {
+
+            /* Hide cake page */
+
+            document.getElementById("mainContent")
+            .style.display = "none";
+
+            /* Show birthday message */
+
+            document.getElementById("popup")
+            .style.display = "block";
+
+            /* Start hearts */
+
+            startHearts();
+
+        },1000);
+    }
+
+},1000);
+
+
+/* Floating Hearts */
+
+function startHearts(){
+
+    setInterval(() => {
+
+        const heart =
+        document.createElement("div");
+
+        heart.className = "heart";
+
+        const hearts =
+        ["❤️","💖","💕","💗"];
+
+        heart.innerHTML =
+        hearts[Math.floor(Math.random()*hearts.length)];
+
+        heart.style.left =
+        Math.random()*100 + "vw";
+
+        heart.style.fontSize =
+        (Math.random()*20 + 20) + "px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        },5000);
+
+    },200);
+}
+
+</script>
+
+<script>
+
+const music = document.getElementById("bgMusic");
+
+document.addEventListener("click", function() {
+    music.play();
+}, { once:true });
+
+
+</script>
+
+</body>
+</html>

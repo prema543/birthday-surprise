@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise</title>
+
+<style>
+
+    #musicBtn{
+    position:fixed;
+    top:20px;
+    right:20px;
+    width:50px;
+    height:50px;
+    border:none;
+    border-radius:50%;
+    background:#ff4d6d;
+    color:white;
+    font-size:22px;
+    cursor:pointer;
+    box-shadow:0 0 15px rgba(255,77,109,.6);
+    z-index:9999;
+}
+
+#musicBtn:hover{
+    transform:scale(1.1);
+}
+
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#6d1630,#962344);
+    overflow:hidden;
+}
+
+.heart{
+    position:fixed;
+    bottom:-50px;
+    color:#ffb6c1;
+    font-size:20px;
+    pointer-events:none;
+    animation:floatUp linear infinite;
+}
+
+@keyframes floatUp{
+    0%{
+        transform:translateY(0) rotate(0deg);
+        opacity:0;
+    }
+
+    20%{
+        opacity:1;
+    }
+
+    100%{
+        transform:translateY(-110vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+.container{
+    display:flex;
+    align-items:center;
+    gap:50px;
+    flex-wrap:wrap;
+}
+
+/* Polaroid Card */
+.polaroid{
+    
+    position:relative;
+    background:white;
+    padding:10px;
+    width:250px;
+    text-align:center;
+    transform:rotate(-4deg);
+    box-shadow:0 10px 25px rgba(0,0,0,0.4);
+}
+
+.bow{
+    position:absolute;
+    top:-28px;
+    left:-28px;
+    font-size:60px;
+    z-index:999;
+}
+
+
+.polaroid img{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+}
+
+.polaroid p{
+    margin-top:10px;
+    color:#333;
+    font-weight:bold;
+}
+
+/* Lock Screen */
+.lock-box{
+    text-align:center;
+    color:white;
+}
+
+.lock-box h2{
+    margin-bottom:20px;
+}
+
+.passcode{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    margin-bottom:25px;
+}
+
+.dot{
+    width:15px;
+    height:15px;
+    border:2px solid white;
+    border-radius:50%;
+}
+
+.keypad{
+    display:grid;
+    grid-template-columns:repeat(3,70px);
+    gap:10px;
+}
+
+.key{
+    width:70px;
+    height:70px;
+    border-radius:50%;
+    border:none;
+    font-size:22px;
+    color:white;
+    background:rgba(255,255,255,0.2);
+    cursor:pointer;
+}
+
+.key:hover{
+    background:rgba(255,255,255,0.4);
+}
+</style>
+</head>
+<body>
+
+    <audio id="bgMusic" autoplay loop hidden>
+    <source src="music/song.mp3" type="audio/mpeg">
+</audio>
+
+
+
+<div class="container">
+
+
+    
+    <div class="polaroid">
+        <span class="bow">✨</span>
+        <img src="images/cover.jpg" alt="Birthday">
+        <p>Happy Birthday Sailor Saheb 👨‍✈️❤️</p>
+    </div>
+
+    <div class="lock-box">
+
+        <h2>🔒 Enter Passcode</h2>
+
+        <div class="passcode">
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+        </div>
+
+        <div class="keypad">
+            <button class="key" onclick="addNum('1')">1</button>
+            <button class="key" onclick="addNum('2')">2</button>
+            <button class="key" onclick="addNum('3')">3</button>
+
+            <button class="key" onclick="addNum('4')">4</button>
+            <button class="key" onclick="addNum('5')">5</button>
+            <button class="key" onclick="addNum('6')">6</button>
+
+            <button class="key" onclick="addNum('7')">7</button>
+            <button class="key" onclick="addNum('8')">8</button>
+            <button class="key" onclick="addNum('9')">9</button>
+
+            <button class="key" onclick="backspace()">⌫</button>
+            <button class="key" onclick="addNum('0')">0</button>
+            <button class="key" onclick="checkPass()">✔</button>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+let code = "";
+let password = "1706"; // Change this
+
+function addNum(num){
+    if(code.length < 4){
+        code += num;
+        updateDots();
+    }
+}
+
+function backspace(){
+    code = code.slice(0,-1);
+    updateDots();
+}
+
+function updateDots(){
+    let dots = document.querySelectorAll(".dot");
+
+    dots.forEach((dot,index)=>{
+        dot.style.background =
+        index < code.length ? "white" : "transparent";
+    });
+}
+
+function checkPass(){
+
+    if(code === password){
+        window.location.href = "loading.html";
+    }else{
+        alert("Wrong Passcode ❤️");
+        code="";
+        updateDots();
+    }
+}
+</script>
+<script>
+
+function createHeart(){
+
+    const heart = document.createElement("div");
+
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize =
+        (Math.random() * 20 + 15) + "px";
+
+    heart.style.animationDuration =
+        (Math.random() * 4 + 4) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 8000);
+}
+
+setInterval(createHeart, 300);
+
+</script>
+
+<script>
+
+const music = document.getElementById("bgMusic");
+
+document.addEventListener("click", function() {
+    music.play();
+}, { once:true });
+
+
+</script>
+
+</body>
+</html>

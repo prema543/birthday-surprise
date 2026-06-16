@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Memories ❤️</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#9e1738,#c93f63);
+    min-height:100vh;
+    overflow-x:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:30px;
+}
+
+/* Floating Hearts */
+
+.heart{
+    position:fixed;
+    color:white;
+    opacity:.5;
+    animation:float 8s linear infinite;
+    pointer-events:none;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+    }
+    to{
+        transform:translateY(-100px);
+    }
+}
+
+/* Main Container */
+
+.container{
+    width:100%;
+    max-width:1000px;
+    display:flex;
+    gap:25px;
+    align-items:flex-start;
+}
+
+/* Letter */
+
+.letter{
+    width:450px;
+    background:#fff4cf;
+    padding:30px;
+    position:relative;
+    box-shadow:0 8px 20px rgba(0,0,0,.3);
+}
+
+
+.letter h1{
+    text-align:center;
+    color:#7d1e38;
+    margin-bottom:20px;
+}
+
+.letter p{
+    color:#444;
+    line-height:1.8;
+    text-align:justify;
+}
+
+/* Photos */
+
+.photos{
+    width:260px;
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+.photos img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+    border:4px solid white;
+    box-shadow:0 4px 10px rgba(0,0,0,.3);
+}
+
+
+.love{
+
+    position:fixed;
+    top:20px;
+    left:20px;
+    font-size:30px;
+    color:white;
+}
+
+/* Button */
+
+.btn{
+    margin-top:20px;
+    padding:12px 24px;
+    border:none;
+    background:#7d1e38;
+    color:white;
+    border-radius:30px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+.btn:hover{
+    background:#a3173d;
+}
+
+@media(max-width:900px){
+
+.container{
+    flex-direction:column;
+}
+
+.photos{
+    width:100%;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+    <audio id="bgMusic" autoplay loop hidden>
+    <source src="music/song.mp3" type="audio/mpeg">
+</audio>
+
+    <div class="love">🤍</div>
+
+<div class="container">
+
+    <div class="letter">
+
+        <h1>Happy Birthday ❤️</h1>
+
+        <p>
+        My Dearest,
+
+        Today is one of the most special days of the year because it is your birthday.
+
+        Thank you for bringing happiness, love and warmth into my life. Every moment spent with you becomes a beautiful memory that I cherish forever.
+
+        On your special day, I wish you endless happiness, success, good health and lots of reasons to smile.
+
+        May all your dreams come true and may this year bring you countless blessings.
+
+        Thank you for being you.
+
+        Happy Birthday once again ❤️
+
+        With all my love,
+        <br><br>
+        Yours Forever ❤️
+        </p>
+
+        <button class="btn"
+        onclick="window.location.href='wish.html'">
+            ✨ Make a Wish
+        </button>
+
+    </div>
+
+    <div class="photos">
+
+        <img src="images/photo1.jpg" alt="Memory 1">
+
+        <img src="images/photo2.jpg" alt="Memory 2">
+
+        <img src="images/photo3.jpg" alt="Memory 3">
+
+    </div>
+
+</div>
+
+<script>
+
+/* Floating Hearts */
+
+function createHeart(){
+
+    const heart=document.createElement("div");
+
+    heart.classList.add("heart");
+
+    heart.innerHTML="🤍 Happy Birthday";
+
+    heart.style.left=Math.random()*100+"vw";
+
+    heart.style.fontSize=(Math.random()*20+10)+"px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },8000);
+}
+
+setInterval(createHeart,500);
+
+</script>
+
+<script>
+
+const music = document.getElementById("bgMusic");
+
+document.addEventListener("click", function() {
+    music.play();
+}, { once:true });
+
+
+</script>
+
+</body>
+</html>
